@@ -1,0 +1,16 @@
+build/
+devel/
+install/
+logs/
+.catkin_tools/
+.catkin_workspace
+/src/CMakeLists.txt
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+/src.zip
+*.bak
+*.log
+*.bag
+/frames.gv

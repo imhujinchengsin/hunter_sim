@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<robot xmlns:controller="http://playerstage.sourceforge.net/gazebo/xmlschema/#controller"
+  xmlns:interface="http://playerstage.sourceforge.net/gazebo/xmlschema/#interface"
+  xmlns:sensor="http://playerstage.sourceforge.net/gazebo/xmlschema/#sensor"
+  xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:include
+    filename="$(find autokit_hunter_se_description)/urdf/accessories/camera.urdf.xacro" />
+  <xacro:macro name="camera-rgb" params="name parent ros_topic pitch:=0.0 z_offset:=0.07 collision_enabled:=true">
+    <xacro:property name="mass" value="0.003" />
+
+    <joint name="${name}_joint" type="fixed">
+      <parent link="${parent}" />
+      <child link="${name}_base_link" />
+      <origin rpy="0 0 0" xyz="0 0 0" />
+    </joint>
+
+    <link name="${name}_base_link">
+      <!-- <inertial>
+        <mass value="${mass}"/>
+        <origin xyz="0 0 0"/>
+        <inertia ixx="0.00212" ixy="0" ixz="0" iyy="0.00212" iyz="0" izz="0.001625"/>
+      </inertial> -->
+      <visual name="body">
+        <geometry>
+          <cylinder radius="0.03" length="0.05" />
+        </geometry>
+      </visual>
+      <xacro:if value="${collision_enabled}">
+        <collision>
+          <origin xyz="0 0 0.055" />
+          <geometry>
+            <cylinder radius="0.03" length="0.05" />
+          </geometry>
+        </collision>
+      </xacro:if>
+    </link>
+
+    <joint name="${name}_base_camera_joint" type="fixed">
+      <origin xyz="0 0 ${z_offset}" rpy="0 0 0" />
+      <parent link="${name}_base_link" />
+      <child link="${name}" />
+    </joint>
+
+    <link name="${name}" />
+
+    <joint name="${name}_optical_base_camera_joint" type="fixed">
+      <origin xyz="0 0 ${z_offset}" rpy="1.57 0 1.57" />
+      <parent link="${name}_base_link" />
+      <child link="${name}_optical" />
+    </joint>
+    <link name="${name}_optical" />
+    <!-- 640*480 -->
+    <xacro:camera_gazebo name="${name}" link="${name}" ros_topic="${ros_topic}"
+                         update_rate="30" horizontal_fov="1.39"
+                         width="1280" height="720" format="R8G8B8"
+                         min_range="0.1" max_range="400.0" gaussian_noise="0.007"
+                         />
+  </xacro:macro>
+</robot>

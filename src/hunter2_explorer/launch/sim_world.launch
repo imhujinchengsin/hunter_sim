@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<launch>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <!-- <arg name="world_name" value="$(find hunter2_explorer)/world/city.world"/> -->
+    <arg name="world_name" value="$(find hunter2_explorer)/world/simple_cross_curb.world"/>
+    <!-- <arg name="world_name" value="$(find hunter2_explorer)/world/sim_ablation_b_2.world"/> -->
+    <!-- <arg name="world_name" value="$(find hunter2_explorer)/world/city_wall.world"/> -->
+    <!-- <arg name="world_name" value="$(find hunter2_explorer)/world/simple_cross_curb.world"/> -->
+    
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="false"/>
+    <arg name="headless" value="false"/>
+    <arg name="debug" value="false"/>
+  </include>
+
+</launch>

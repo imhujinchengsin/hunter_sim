@@ -1,0 +1,58 @@
+<!-- Spawns Kobuki inside a Gazebo simulation -->
+<launch>
+  <arg name="robot_name" default="/"/>
+  <!-- 初始位置1：草地尽头 -->
+  <!-- <arg name="init_pose" default="-x 100 -y -100 -z 0 -Y -1.57"/> -->
+  <!-- 初始位置2：高程图起始位置 -->
+  <!-- <arg name="init_pose" default="-x 119.1 -y 50 -z 0 -Y -1.57"/> -->
+  <!-- 初始位置3：示例位置6D位姿表示 -->
+  <!-- <arg name="init_pose" default="-x 133.9864 -y -106.6679 -z 0 -R 0.000000 -P 0.000000 -Y -1.255349"/> -->
+  <!-- 初始位置4：直线道路有缺口位置 -->
+  <!-- <arg name="init_pose" default="-x 48 -y 50 -z 0 -Y -3"/> -->
+  <!-- 初始位置4：直线道路有缺口位置 -->
+  <!-- <arg name="init_pose" default="-x 129.1 -y -97 -z 0 -Y 0"/> -->
+
+  <!-- 初始位置5：2号地图-->
+  <arg name="init_pose" default="-x -3 -y -3 -z 0 -Y 0"/>
+
+  <!-- <arg name="init_pose" default="-x 165 -y -275 -z 0 -Y -1.57"/> -->
+
+  <!-- load model parameters -->
+  <arg name="laser_3d_enabled" default="1" />
+  <arg name="laser_3d_topic" default="rs_points" />
+  <arg name="laser_3d_prefix" default=" " />
+  <arg name="laser_3d_parent" default="autokit_base_link" />
+  <arg name="laser_3d_xyz" default="-0.0557 0 0.494" />
+  <arg name="laser_3d_rpy" default="0 0 0" />
+
+  <arg name="realsense_enabled" default="1" />
+  <arg name="realsense_topic" default="realsense" />
+  <arg name="realsense_parent" default="autokit_base_link" />
+  <arg name="realsense_xyz" default="0.03 0 0.4541" />
+  <arg name="realsense_rpy" default="0 0 0" />
+
+
+
+  <param name="robot_description" command="$(find xacro)/xacro '$(find autokit_hunter_se_description)/urdf/hunterSE_autokit_ackermann.urdf' 
+          --inorder 
+          robot_name:=$(arg robot_name)
+          laser_3d_enabled:=$(arg laser_3d_enabled) 
+          laser_3d_topic:=$(arg laser_3d_topic)
+          laser_3d_prefix:=$(arg laser_3d_prefix) 
+          laser_3d_parent:=$(arg laser_3d_parent)
+          realsense_enabled:=$(arg realsense_enabled) 
+          realsense_topic:=$(arg realsense_topic) 
+          realsense_parent:=$(arg realsense_parent)" 
+  />
+
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_model" respawn="false" output="screen"
+      args="$(arg init_pose) -urdf -param robot_description -model hunter -robot_namespace $(arg robot_name)">
+  </node>
+
+  <include file="$(find hunter2_control)/launch/hunter2_control_exploration.launch">
+  </include>
+
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
+  </node>
+
+</launch>

@@ -1,0 +1,22 @@
+<launch>
+    <!-- Load controller parameters -->
+    <rosparam command="load" file="$(find hunter2_control)/config/ctrl_ackermann_steering_controller.yaml" />
+    <rosparam command="load" file="$(find hunter2_control)/config/ctrl_gains.yaml" />
+    <rosparam command="load" file="$(find hunter2_control)/config/ctrl_joint_state_publisher.yaml" />
+    <rosparam command="load" file="$(find hunter2_control)/config/ctrl_steer_bot_hardware_gazebo.yaml" />
+    <param name="ackermann_steering_controller/base_frame_id" value="base_footprint"/>
+    <param name="ackermann_steering_controller/odom_frame_id" value="odom"/>
+
+    <node pkg="controller_manager" type="spawner" name="controller_spawner"
+            args="joint_state_publisher ackermann_steering_controller"  output="screen" respawn="false">
+    </node>
+
+    <node pkg="robot_localization" type="ekf_localization_node" name="ekf_localization">
+        <rosparam command="load" file="$(find hunter2_control)/config/localization.yaml" />
+    </node>
+
+    <node pkg="twist_mux" type="twist_mux" name="twist_mux">
+        <rosparam command="load" file="$(find hunter2_control)/config/twist_mux.yaml" />
+        <remap from="cmd_vel_out" to="ackermann_steering_controller/cmd_vel"/>
+    </node>        
+</launch>
